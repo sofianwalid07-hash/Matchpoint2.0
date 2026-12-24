@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATCHPOINT 2.0 — Competitive Tennis Performance Hub | Sofian Walid</title>
+  <style>
+    :root {
+      --forest: #0F2E1E;
+      --forest-mid: #17422C;
+      --forest-light: #225B3E;
+      --cream: #F7F6F0;
+      --cream-dark: #EAE7DC;
+      --white: #FFFFFF;
+      --lime: #C8F031;
+      --lime-hover: #B5DF1E;
+      --text-dark: #102419;
+      --text-muted: #4E6357;
+      --border: #D7DDD0;
+      --danger: #C93B2B;
+      --shadow: 0 12px 32px rgba(15, 46, 30, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: "Arial Narrow", "Impact", -apple-system, BlinkMacSystemFont, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Quote Ticker */
+    .quote-ticker {
+      background: #091E13;
+      color: var(--lime);
+      padding: 0.55rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(200, 240, 49, 0.2);
+    }
+    .quote-btn {
+      background: rgba(200, 240, 49, 0.15);
+      border: 1px solid rgba(200, 240, 49, 0.4);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Header & Nav */
+    header {
+      background-color: var(--forest);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--lime);
+    }
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--white);
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-style: italic;
+      cursor: pointer;
+    }
+    .logo span.ver {
+      font-size: 0.78rem;
+      font-style: normal;
+      background: var(--lime);
+      color: var(--forest);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+    .logo-ball {
+      width: 28px;
+      height: 28px;
+      background: var(--lime);
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-ball::before, .logo-ball::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--forest);
+      border-radius: 50%;
+      top: 1px;
+    }
+    .logo-ball::before { left: -15px; }
+    .logo-ball::after { right: -15px; }
+
+    nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+    .nav-btn.active { background: var(--lime); color: var(--forest); font-weight: 800; }
+
+    main { flex: 1; }
+    .page-view { display: none; animation: fadeIn 0.25s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* Buttons */
+    .btn-lime {
+      background: var(--lime);
+      color: var(--forest);
+      border: none;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-lime:hover { background: var(--lime-hover); transform: translateY(-2px); }
+
+    .btn-dark {
+      background: var(--forest);
+      color: var(--lime);
+      border: none;
+      padding: 0.8rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: var(--forest-mid); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      border: 2px solid var(--forest);
+      padding: 0.65rem 1.15rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--forest); color: var(--white); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      color: var(--white);
+      padding: 3.8rem 1.5rem;
+    }
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(200, 240, 49, 0.15);
+      color: var(--lime);
+      border: 1px solid rgba(200, 240, 49, 0.45);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      line-height: 0.98;
+      margin-bottom: 1.1rem;
+      font-style: italic;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 560px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+
+    /* Djokovic Card */
+    .pro-spotlight {
+      background: var(--forest-light);
+      border: 2px solid rgba(200, 240, 49, 0.45);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    }
+    .pro-img-wrap {
+      position: relative;
+      background: #0A2015;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pro-img-wrap img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .pro-caption {
+      padding: 1.15rem 1.35rem;
+      background: rgba(15, 46, 30, 0.95);
+    }
+    .pro-caption h3 { color: var(--lime); font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .pro-caption p { font-size: 0.88rem; color: rgba(255,255,255,0.82); margin: 0; }
+
+    /* Grids & Cards */
+    .section-header { margin-bottom: 1.8rem; }
+    .section-header h2 { font-size: 2.35rem; color: var(--forest); line-height: 1.05; }
+    .section-header p { color: var(--text-muted); font-size: 1.02rem; margin-top: 0.35rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--forest-light);
+      letter-spacing: 0.07em;
+      margin-bottom: 0.35rem;
+    }
+    .card h3 { font-size: 1.45rem; color: var(--forest); margin-bottom: 0.5rem; }
+
+    /* Form Controls */
+    .input-field, select, textarea {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--white);
+      color: var(--text-dark);
+    }
+    .input-field:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--forest);
+    }
+
+    /* Interactive Chips */
+    .chip-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .chip-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--forest);
+      background: var(--white);
+      color: var(--forest);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--forest);
+      color: var(--lime);
+    }
+
+    /* Output Boxes */
+    .protocol-box {
+      background: var(--cream);
+      border-left: 5px solid var(--forest);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-top: 1.15rem;
+    }
+    .protocol-box h4 {
+      font-size: 1.1rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .protocol-step {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+      font-size: 0.94rem;
+    }
+    .protocol-step:last-child { border-bottom: none; }
+
+    /* Tactics Blueprint Grid */
+    .tactic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .tactic-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--forest);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .tactic-box.danger {
+      border-top-color: var(--danger);
+      background: #FDF5F4;
+    }
+    .tactic-box h4 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      color: var(--forest);
+    }
+    .tactic-box.danger h4 { color: var(--danger); }
+
+    /* Timer & Checklist */
+    .timer-banner {
+      background: var(--forest);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--forest); }
+    .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    /* Reviews & Survey */
+    .star-picker { display: flex; gap: 0.35rem; margin: 0.4rem 0 0.9rem; }
+    .star-btn {
+      font-size: 1.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #CBD2C9;
+    }
+    .star-btn.lit { color: #EAB308; }
+    .review-card {
+      border-bottom: 1px solid var(--cream-dark);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .review-card:last-child { border-bottom: none; margin-bottom: 0; }
+    .survey-q {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .radio-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.45rem; }
+    .radio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer & Sitemap */
+    footer {
+      background: var(--forest);
+      color: var(--white);
+      margin-top: 3.5rem;
+      border-top: 4px solid var(--lime);
+    }
+    .footer-cta {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sitemap-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sitemap-col h4 {
+      color: var(--lime);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+    .sitemap-col ul { list-style: none; }
+    .sitemap-col li { margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .sitemap-col a, .sitemap-col button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0;
+    }
+    .sitemap-col a:hover, .sitemap-col button:hover { color: var(--lime); text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quote-ticker">
+    <span id="quote-text">"I don't fear anyone, I respect everyone. Confidence comes from preparation." — Novak Djokovic</span>
+    <button class="quote-btn" onclick="nextQuote()">Next Quote ↻</button>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo" onclick="switchPage('command')">
+        <div class="logo-ball"></div>
+        MATCHPOINT <span class="ver">2.0</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-page="command" onclick="switchPage('command')">Command Center</button>
+        <button class="nav-btn" data-page="mindset" onclick="switchPage('mindset')">Mindset & Pressure</button>
+        <button class="nav-btn" data-page="tactics" onclick="switchPage('tactics')">Tactics & Scouting</button>
+        <button class="nav-btn" data-page="fuel" onclick="switchPage('fuel')">Fuel & Match Prep</button>
+        <button class="nav-btn" data-page="postmatch" onclick="switchPage('postmatch')">Post-Match & Reviews</button>
+      </nav>
+    </div>
+  </header>
+
+    <section id="page-command" class="page-view active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">Competitive Athlete Performance Hub</div>
+            <h1>PLAY PREPARED.<br><span>OWN THE PRESSURE.</span></h1>
+            <p>Built for tournament and competitive tennis players. Analyze your pre-match mindset, build a custom tactical blueprint against any opponent, calculate match fuel, and log post-match recovery.</p>
+            <div class="hero-actions">
+              <button class="btn-lime" onclick="switchPage('mindset')">OPEN MINDSET COACH →</button>
+              <button class="btn-outline" style="color:white; border-color:white;" onclick="switchPage('tactics')">SCOUT OPPONENT</button>
+              <a href="https://www.itftennis.com" target="_blank" rel="noopener" class="btn-outline" style="color:var(--lime); border-color:var(--lime); text-decoration:none;">OFFICIAL ITF PORTAL ↗</a>
+            </div>
+          </div>
+
+          <div class="pro-spotlight">
+            <div class="pro-img-wrap">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Novak_Djokovic_Queen%27s_Club_2018.jpg/800px-Novak_Djokovic_Queen%27s_Club_2018.jpg"
+                   alt="Novak Djokovic in competitive match action"
+                   onerror="this.style.display='none'; document.getElementById('djoko-fallback').style.display='flex';" />
+              <div id="djoko-fallback" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; color:white;">
+                <div style="font-size:2.4rem; font-weight:900; color:var(--lime);">NOVAK DJOKOVIC</div>
+                <div style="font-size:0.9rem; opacity:0.85; margin-top:0.3rem;">24x Grand Slam Champion • Mental Toughness Benchmark</div>
+              </div>
+            </div>
+            <div class="pro-caption">
+              <h3>Championship Standard: Novak Djokovic</h3>
+              <p>"Mental toughness is controlling your thoughts when the score is tight, trusting your preparation, and resetting between every single point."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <h2>Your 4-Pillar Matchday System</h2>
+          <p>Select a module below to prepare your mind, strategy, body, and post-match recovery.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card" style="cursor:pointer;" onclick="switchPage('mindset')">
+            <div class="card-tag">01 • Sports Psychology</div>
+            <h3>Mindset & Pressure Lab</h3>
+            <p>Type your exact pre-match thoughts or choose a mental state to get pro-level coaching protocols and crisis plays.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="switchPage('tactics')">
+            <div class="card-tag">02 • Match Strategy</div>
+            <h3>Tactics & Scouting</h3>
+            <p>Input your opponent's game style, weapons, and weaknesses to generate a serve, return, and 0–4 shot pattern.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="switchPage('fuel')">
+            <div class="card-tag">03 • Sports Science</div>
+            <h3>Fuel & Match Prep</h3>
+            <p>Weight-based fluid and carbohydrate calculator for single or multi-match tournament days, plus 5-minute warm-up timer.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="switchPage('postmatch')">
+            <div class="card-tag">04 • Cool-Down & Community</div>
+            <h3>Post-Match & Reviews</h3>
+            <p>30-minute recovery checklist, personal match debrief log, player reviews, and the 10-question athlete survey.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-mindset" class="page-view">
+      <div class="container">
+        <div class="section-header">
+          <h2>Mindset & Pressure Lab</h2>
+          <p>Pro-level mental conditioning protocols—not generic "just relax" clichés.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-tag">Interactive Mental Coach</div>
+            <h3>What Is Your Mental State Heading Into the Match?</h3>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0.85rem;">Tap a state below OR write freely what is running through your head right now.</p>
+
+            <div class="chip-row">
+              <button type="button" class="chip-btn" onclick="selectMentalTag('nervous')">Nervous / Tight</button>
+              <button type="button" class="chip-btn" onclick="selectMentalTag('angry')">Angry / Frustrated</button>
+              <button type="button" class="chip-btn" onclick="selectMentalTag('distracted')">Distracted / Overthinking</button>
+              <button type="button" class="chip-btn" onclick="selectMentalTag('overconfident')">Overconfident / Flat</button>
+              <button type="button" class="chip-btn" onclick="selectMentalTag('pressure')">Playing Higher Seed</button>
+            </div>
+
+            <label class="field-label">Or describe your exact thoughts freely:</label>
+            <textarea id="mental-input" rows="3" placeholder="e.g., I'm playing someone I lost to last month and my arm feels tight on my forehand..."></textarea>
+
+            <button class="btn-lime" style="margin-top:0.9rem; width:100%; justify-content:center;" onclick="analyzeMindset()">GET PRO MENTAL PROTOCOL →</button>
+
+            <div id="mental-output"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">On-Court Crisis Playbook</div>
+            <h3>Unexpected Match Scenarios</h3>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0.9rem;">Select an unexpected match situation to get an immediate psychological and tactical reset.</p>
+
+            <label class="field-label">Select Scenario:</label>
+            <select id="crisis-select" onchange="renderCrisisPlay()">
+              <option value="hooking">Opponent is making bad line calls / hooking</option>
+              <option value="choking">Up 5–2 or a set and break, suddenly tightening up</option>
+              <option value="delay">Rain delay or 45-minute wait after warming up</option>
+              <option value="moonball">Opponent is stalling, moonballing, or breaking rhythm</option>
+              <option value="downbig">Down a set and 0–3, feeling hopeless</option>
+            </select>
+
+            <div id="crisis-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-tactics" class="page-view">
+      <div class="container">
+        <div class="section-header">
+          <h2>Opponent Tactics & Game-Plan Builder</h2>
+          <p>Analyze any opponent style and generate an actionable court blueprint in seconds.</p>
+        </div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div>
+              <label class="field-label">1. Opponent's Primary Game Style</label>
+              <select id="opp-style">
+                <option value="baseliner">Aggressive Baseliner (Hits hard, dictates from baseline)</option>
+                <option value="pusher">Counter-Puncher / Pusher (Retrieves everything, zero unforced errors)</option>
+                <option value="bigserver">Big Server / Serve & Volley (Short points, rushes net)</option>
+                <option value="grinder">Heavy Topspin / Clay Grinder (High loopy balls, physical rallies)</option>
+                <option value="allcourt">All-Court / Unpredictable (Slices, drop shots, changes pace)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">2. Their Biggest Weapon</label>
+              <select id="opp-weapon">
+                <option value="forehand">Inside-Out / Heavy Forehand</option>
+                <option value="serve">First Serve Placement & Power</option>
+                <option value="consistency">Endless Rally Consistency & Speed</option>
+                <option value="net">Net Pressure & Volleys</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">3. Their Main Vulnerability</label>
+              <select id="opp-weakness">
+                <option value="backhand">Backhand Under High / Heavy Pace</option>
+                <option value="forward">Moving Forward / Low Drop Shots</option>
+                <option value="secondserve">Attackable Second Serve</option>
+                <option value="patience">Impatience / Over-hitting Under Pressure</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">4. Match History Against Them</label>
+              <select id="opp-history">
+                <option value="first">First time playing them</option>
+                <option value="won">Played before — I Won</option>
+                <option value="lost">Played before — I Lost</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <label class="field-label">Optional Custom Notes (Left-handed? Wind? Specific habit?)</label>
+            <input type="text" id="opp-notes" class="input-field" placeholder="e.g., Left-handed player, loves serving wide on ad side..." />
+          </div>
+
+          <button class="btn-lime" style="margin-top:1.1rem;" onclick="buildGamePlan()">GENERATE TACTICAL BLUEPRINT →</button>
+
+          <div id="tactics-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-fuel" class="page-view">
+      <div class="container">
+        <div class="section-header">
+          <h2>Fuel, Hydration & Tournament Prep</h2>
+          <p>Precision nutrition calculations, 5-minute on-court warm-up timer, and tournament quick-check.</p>
+        </div>
+
+        <div class="timer-banner">
+          <div>
+            <div class="badge" style="margin-bottom:0.35rem;">Official Match Rule</div>
+            <h3 style="font-size:1.55rem;">5-Minute On-Court Warm-Up Timer</h3>
+            <p style="font-size:0.88rem; opacity:0.85;">2m Groundstrokes • 1m Volleys & Overheads • 2m Serves</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <div class="timer-display" id="timer-display">05:00</div>
+            <button class="btn-lime" id="timer-btn" onclick="toggleTimer()">START</button>
+            <button class="btn-outline" style="color:white; border-color:white;" onclick="resetTimer()">RESET</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-tag">Sports Nutrition Calculator</div>
+            <h3>Match Fluid & Carb Planner</h3>
+            <div style="display:flex; flex-direction:column; gap:0.8rem; margin-top:0.8rem;">
+              <div>
+                <label class="field-label">Body Weight (kg)</label>
+                <input type="number" id="calc-weight" class="input-field" value="72" min="35" max="150" oninput="calculateFuel()" />
+              </div>
+              <div>
+                <label class="field-label">Court Conditions</label>
+                <select id="calc-temp" onchange="calculateFuel()">
+                  <option value="1.0">Indoor / Mild (&lt; 22°C)</option>
+                  <option value="1.25" selected>Warm Outdoor (22°C – 29°C)</option>
+                  <option value="1.55">Extreme Heat / Humid (&gt; 30°C)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Tournament Schedule</label>
+                <select id="calc-matches" onchange="calculateFuel()">
+                  <option value="1">Single Match Today (~2 hrs)</option>
+                  <option value="2">Double Header (2 Matches in One Day)</option>
+                </select>
+              </div>
+            </div>
+            <div id="fuel-output" class="protocol-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">Condensed Pro Checklist</div>
+            <h3>High-Stakes Tournament Quick-Check</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.8rem;">Only the critical competitive items—no basic reminders.</p>
+            <div id="pro-checklist"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-postmatch" class="page-view">
+      <div class="container">
+        <div class="section-header">
+          <h2>Post-Match Recovery, Debrief & Reviews</h2>
+          <p>Close out your match properly, log tactical lessons, and share your feedback on MATCHPOINT 2.0.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:2rem;">
+          <div class="card">
+            <div class="card-tag">Immediate Cool-Down</div>
+            <h3>30-Minute Post-Match Protocol</h3>
+            <div id="recovery-checklist" style="margin-top:0.75rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">Personal Match Journal</div>
+            <h3>2-Minute Tactical Debrief</h3>
+            <form onsubmit="saveMatchLog(event)" style="margin-top:0.6rem;">
+              <div style="margin-bottom:0.7rem;">
+                <label class="field-label">Opponent & Score</label>
+                <input type="text" id="log-opp" class="input-field" placeholder="e.g., vs. Karim (6-4, 3-6, 10-7)" required />
+              </div>
+              <div style="margin-bottom:0.7rem;">
+                <label class="field-label">Pattern That Won Most Points</label>
+                <input type="text" id="log-win" class="input-field" placeholder="e.g., Heavy crosscourt forehand then down the line" required />
+              </div>
+              <div style="margin-bottom:0.8rem;">
+                <label class="field-label">One Adjustment for Next Match</label>
+                <input type="text" id="log-fix" class="input-field" placeholder="e.g., Higher first-serve percentage on deuce side" required />
+              </div>
+              <button type="submit" class="btn-dark">SAVE TO MATCH LOG</button>
+            </form>
+            <div id="match-logs-list" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-tag">Community Feedback</div>
+            <h3>Rate MATCHPOINT 2.0</h3>
+            <form onsubmit="submitReview(event)">
+              <div class="star-picker" id="star-picker">
+                <button type="button" class="star-btn lit" onclick="setRating(1)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(2)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(3)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(4)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(5)">★</button>
+              </div>
+              <div style="margin-bottom:0.75rem;">
+                <label class="field-label">Your Name</label>
+                <input type="text" id="rev-name" class="input-field" placeholder="e.g., Omar K." required />
+              </div>
+              <div style="margin-bottom:0.75rem;">
+                <label class="field-label">Review</label>
+                <textarea id="rev-comment" rows="3" placeholder="How did the Mindset Lab or Tactics Builder help your match?" required></textarea>
+              </div>
+              <button type="submit" class="btn-lime">POST REVIEW</button>
+            </form>
+            <div id="reviews-list" style="margin-top:1.25rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">Upgraded Athlete Survey</div>
+            <h3>10-Question Performance Survey</h3>
+            <form id="survey-form" onsubmit="submitSurvey(event)">
+              <div id="survey-questions"></div>
+              <button type="submit" class="btn-dark" style="margin-top:1rem;">SUBMIT SURVEY</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-cta">
+      <div>
+        <strong style="font-size:1.15rem;">Finished your match or pre-match prep?</strong>
+        <div style="font-size:0.92rem; opacity:0.85;">Log your post-match debrief and rate your experience with MATCHPOINT 2.0.</div>
+      </div>
+      <button class="btn-lime" onclick="switchPage('postmatch')">Open Post-Match & Reviews →</button>
+    </div>
+
+    <div class="sitemap-grid">
+      <div class="sitemap-col">
+        <h4>MATCHPOINT 2.0</h4>
+        <p style="font-size:0.88rem; color:rgba(255,255,255,0.75);">Competitive tennis preparation, mindset coaching, tactical scouting, and recovery platform.</p>
+      </div>
+      <div class="sitemap-col">
+        <h4>Site Map</h4>
+        <ul>
+          <li><button onclick="switchPage('command')">01. Command Center (Home)</button></li>
+          <li><button onclick="switchPage('mindset')">02. Mindset & Pressure Lab</button></li>
+          <li><button onclick="switchPage('tactics')">03. Tactics & Scouting</button></li>
+          <li><button onclick="switchPage('fuel')">04. Fuel & Match Prep</button></li>
+          <li><button onclick="switchPage('postmatch')">05. Post-Match & Reviews</button></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h4>Official Tennis Resources</h4>
+        <ul>
+          <li><a href="https://www.itftennis.com" target="_blank" rel="noopener">ITF Official Website ↗</a></li>
+          <li><a href="https://www.atptour.com" target="_blank" rel="noopener">ATP Tour ↗</a></li>
+          <li><a href="https://www.wtatennis.com" target="_blank" rel="noopener">WTA Tennis ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div><strong>MATCHPOINT 2.0</strong> — Play Prepared. Own The Pressure.</div>
+      <div>Created by <strong>Sofian Walid</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    // Motivational Quotes
+    const quotes = [
+      '"I don\'t fear anyone, I respect everyone. Confidence comes from preparation." — Novak Djokovic',
+      '"You have to fight to reach your dream. You have to sacrifice and work hard for it." — Rafael Nadal',
+      '"Champions keep playing until they get it right." — Billie Jean King',
+      '"Start where you are. Use what you have. Do what you can." — Arthur Ashe',
+      '"Pressure is a privilege — it only comes to those who earn it." — Billie Jean King'
+    ];
+    let qIdx = 0;
+    function nextQuote() {
+      qIdx = (qIdx + 1) % quotes.length;
+      document.getElementById('quote-text').textContent = quotes[qIdx];
+    }
+
+    // Navigation
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mindset Coach Engine
+    const mentalProtocols = {
+      nervous: {
+        title: 'Protocol: Transforming Pre-Match Tightness Into Readiness',
+        steps: [
+          '<strong>1. Reframe Adrenaline:</strong> Your body isn\'t panicking—it is flooding muscles with oxygen for explosive first steps. Label the feeling "readiness" instead of "fear."',
+          '<strong>2. Physiological Sigh (2x):</strong> Take two sharp inhales through your nose followed by one long, slow exhale through your mouth to immediately drop heart rate.',
+          '<strong>3. First 4 Games Rule:</strong> Abandon hitting winners early. Aim 3 feet above the net with heavy spin and focus strictly on split-stepping before your opponent hits.'
+        ]
+      },
+      angry: {
+        title: 'Protocol: The 16-Second Emotional Reset (Jim Loehr System)',
+        steps: [
+          '<strong>1. Physical Release (0–4 sec):</strong> Turn away from the net immediately. Switch your racket to your non-dominant hand and keep your shoulders loose.',
+          '<strong>2. Relaxation (4–8 sec):</strong> Look down at your strings or towel off. Take one slow breath and drop jaw/forearm tension.',
+          '<strong>3. Tactical Preparation (8–12 sec):</strong> Decide ONE clear target for the next point (e.g., "Body serve + crosscourt forehand").',
+          '<strong>4. Ritual (12–16 sec):</strong> Bounce the ball your exact routine number of times and commit 100%.'
+        ]
+      },
+      distracted: {
+        title: 'Protocol: External Visual Anchoring',
+        steps: [
+          '<strong>1. Narrow Your Visual Field:</strong> When your mind drifts to spectators, rankings, or past errors, stare closely at the felt seams of the tennis ball between points.',
+          '<strong>2. Ball-Bounce Verbal Cue:</strong> Silently say "Bounce" when the ball lands on your side and "Hit" at contact to lock your brain into the present millisecond.',
+          '<strong>3. Target Windows:</strong> Pick a specific spot 2 meters inside the lines rather than thinking about mechanics.'
+        ]
+      },
+      overconfident: {
+        title: 'Protocol: Championship Respect & Intensity Trigger',
+        steps: [
+          '<strong>1. Respect the Scoreboard (0–0):</strong> Rankings don\'t win points. Treat the first three games like you are playing the #1 seed.',
+          '<strong>2. Footwork Intensity Trigger:</strong> Force 4 rapid micro-steps on your toes before every return game to ignite neuromuscular intensity.',
+          '<strong>3. Zero Free Points:</strong> Commit to high-percentage margin targets so you don\'t donate cheap errors early.'
+        ]
+      },
+      pressure: {
+        title: 'Protocol: Underdog Free-Swing Mentality',
+        steps: [
+          '<strong>1. Shift the Burden:</strong> All expectation sits on the higher-ranked player. Your only job is to make them earn every single point physically.',
+          '<strong>2. Play the Ball, Not the Reputation:</strong> Strip away their name and ranking—respond only to the spin, height, and speed of the incoming ball.',
+          '<strong>3. Attack Short Balls Without Hesitation:</strong> Higher seeds punish passive pushing; when you get a short ball, accelerate through it.'
+        ]
+      }
+    };
+
+    function selectMentalTag(tag) {
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      const mapText = {
+        nervous: 'I feel nervous and tight in my shoulders before the match starts.',
+        angry: 'I am frustrated and angry about mistakes and losing focus.',
+        distracted: 'I am distracted and overthinking the score instead of playing.',
+        overconfident: 'I feel a bit flat and overconfident against this opponent.',
+        pressure: 'I am playing a higher-ranked seed and feeling intimidated.'
+      };
+      document.getElementById('mental-input').value = mapText[tag];
+      renderMentalProtocol(mentalProtocols[tag]);
+    }
+
+    function analyzeMindset() {
+      const txt = document.getElementById('mental-input').value.toLowerCase();
+      if (!txt.trim()) {
+        renderMentalProtocol(mentalProtocols.nervous);
+        return;
+      }
+      if (txt.includes('angry') || txt.includes('mad') || txt.includes('frustrat') || txt.includes('cheat') || txt.includes('call')) {
+        renderMentalProtocol(mentalProtocols.angry);
+      } else if (txt.includes('distract') || txt.includes('focus') || txt.includes('overthink') || txt.includes('yesterday') || txt.includes('score')) {
+        renderMentalProtocol(mentalProtocols.distracted);
+      } else if (txt.includes('easy') || txt.includes('overconfiden') || txt.includes('flat') || txt.includes('tired')) {
+        renderMentalProtocol(mentalProtocols.overconfident);
+      } else if (txt.includes('rank') || txt.includes('seed') || txt.includes('better') || txt.includes('lost to')) {
+        renderMentalProtocol(mentalProtocols.pressure);
+      } else {
+        renderMentalProtocol(mentalProtocols.nervous);
+      }
+    }
+
+    function renderMentalProtocol(proto) {
+      document.getElementById('mental-output').innerHTML = `
+        <div class="protocol-box">
+          <h4>${proto.title}</h4>
+          ${proto.steps.map(s => `<div class="protocol-step">${s}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    // Crisis Playbook
+    const crisisData = {
+      hooking: {
+        title: 'Counter-Play: Bad Line Calls / Hooking',
+        steps: [
+          '<strong>1. Zero Argument Rule:</strong> Never waste mental energy arguing a call you cannot overturn—it disrupts your next 3 points.',
+          '<strong>2. Increase Line Margin by 1 Meter:</strong> Aim further inside the lines on neutral balls so they have zero opportunity to call close balls out.',
+          '<strong>3. Call the Supervisor Early:</strong> Calmly request a court monitor on changeovers if it repeats, then immediately return to your breathing routine.'
+        ]
+      },
+      choking: {
+        title: 'Counter-Play: Tightening Up While Leading (5–2 Syndrome)',
+        steps: [
+          '<strong>1. Stop Protecting the Lead:</strong> Choking happens when you switch from "playing to win" to "playing not to lose." Keep accelerating your racket head.',
+          '<strong>2. Pretend the Score is 0–0:</strong> Ignore match-point math and focus solely on executing your favorite serve +1 pattern.',
+          '<strong>3. Exhale Through Contact:</strong> Force an audible exhale on every swing to prevent arm deceleration.'
+        ]
+      },
+      delay: {
+        title: 'Counter-Play: Rain Delay / Long Wait After Warm-Up',
+        steps: [
+          '<strong>1. Down-Regulate Nervous System:</strong> Don\'t stay "amped up" for 45 minutes or you will burn out. Put on dry clothes, sit down, and listen to calm music.',
+          '<strong>2. Micro-Refuel:</strong> Sip 150ml electrolyte fluid and take 15–20g fast carbs 15 minutes before stepping back out.',
+          '<strong>3. 5-Minute Re-Activation:</strong> Do jumping jacks, shadow split-steps, and band shoulder rotations right before court entry.'
+        ]
+      },
+      moonball: {
+        title: 'Counter-Play: Rhythm Breakers & Moonballers',
+        steps: [
+          '<strong>1. Take It on the Rise OR Step Back:</strong> Never get caught in no-man\'s land hitting awkward shoulder-high balls. Either step in early or back up and load heavy topspin.',
+          '<strong>2. Use Angles & Short Slices:</strong> Drag them forward to the net where moonballers are least comfortable.',
+          '<strong>3. Embrace 15-Ball Rallies:</strong> Accept that points will take longer; patience is your weapon.'
+        ]
+      },
+      downbig: {
+        title: 'Counter-Play: Down a Set and 0–3',
+        steps: [
+          '<strong>1. Shrink the Match to One Service Game:</strong> Forget winning the match—focus 100% on holding your very next service game.',
+          '<strong>2. Change One Tactical Variable:</strong> Stand closer on return, add more height, or serve-and-volley once to break their comfort rhythm.',
+          '<strong>3. Body Language Audit:</strong> Walk tall between points; opponents tighten up when you refuse to show defeat.'
+        ]
+      }
+    };
+
+    function renderCrisisPlay() {
+      const key = document.getElementById('crisis-select').value;
+      const item = crisisData[key];
+      document.getElementById('crisis-output').innerHTML = `
+        <div class="protocol-box">
+          <h4>${item.title}</h4>
+          ${item.steps.map(s => `<div class="protocol-step">${s}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    // Tactics & Scouting Generator
+    function buildGamePlan() {
+      const style = document.getElementById('opp-style').value;
+      const weapon = document.getElementById('opp-weapon').value;
+      const weak = document.getElementById('opp-weakness').value;
+      const hist = document.getElementById('opp-history').value;
+      const notes = document.getElementById('opp-notes').value.trim();
+
+      const serveMap = {
+        backhand: '70% of 1st serves directed to their backhand (Wide on Ad, T on Deuce) to prevent them from stepping around.',
+        forward: 'Mix body serves to jam their swing, followed by a short angled volley or drop shot.',
+        secondserve: 'Focus on high 1st-serve percentage (65%+) so they cannot attack your second delivery.',
+        patience: 'Vary pace and spin—use slice wide serves to pull them off the court before attacking open space.'
+      };
+
+      const returnMap = {
+        forehand: 'Return deep down the middle or heavy crosscourt to their backhand so they cannot load an inside-out forehand.',
+        serve: 'Take 1 step back on 1st serves, use a compact block return deep through the center, and step inside baseline on 2nd serves.',
+        consistency: 'Target deep heavy balls to the middle third to take away their counter-punching angles.',
+        net: 'Keep returns low at their shoelaces or chip-and-charge to force difficult half-volleys.'
+      };
+
+      const patternMap = {
+        baseliner: 'Absorb first 2 shots deep, then change direction down the line to make them hit on the run.',
+        pusher: 'Build points with 4–5 patient heavy balls, then bring them forward with a low slice or drop shot + lob/pass.',
+        bigserver: 'Lock down your own service games first; on return games, make them hit at least 3 balls per point.',
+        grinder: 'Take the ball early on the rise to rob them of recovery time; attack short balls to the open court.',
+        allcourt: 'Pin them behind the baseline with deep topspin so they cannot approach the net comfortably.'
+      };
+
+      const dangerMap = {
+        forehand: 'NEVER hit soft, mid-court balls to their forehand side—they will dictate the entire rally.',
+        serve: 'Do NOT over-swing on 1st-serve returns; prioritize getting the ball back deep in play.',
+        consistency: 'Do NOT go for low-percentage winners from behind the baseline—you will beat yourself.',
+        net: 'Do NOT float high, slow slices that allow them to close the net easily.'
+      };
+
+      const historyNote = hist === 'lost'
+        ? '<strong>Revenge Adjustment:</strong> Identify the exact pattern that hurt you last time and disrupt it in the first 2 games.'
+        : hist === 'won'
+        ? '<strong>Front-Runner Discipline:</strong> Expect them to change tactics today—stay adaptable and don\'t get complacent.'
+        : '<strong>First-Time Scouting:</strong> Use the first 3 games to test their backhand under high bounce and net movement.';
+
+      document.getElementById('tactics-output').innerHTML = `
+        <div style="margin-top:1.3rem; padding:1rem; background:var(--forest); color:white; border-radius:10px;">
+          <div style="font-size:0.8rem; color:var(--lime); font-weight:800; text-transform:uppercase;">Custom Tactical Match Blueprint</div>
+          <div style="font-size:0.95rem; margin-top:0.25rem;">${historyNote} ${notes ? `<br><strong>Custom Note:</strong> ${notes}` : ''}</div>
+        </div>
+        <div class="tactic-grid">
+          <div class="tactic-box">
+            <h4>1. Serve Strategy</h4>
+            <p style="font-size:0.9rem;">${serveMap[weak]}</p>
+          </div>
+          <div class="tactic-box">
+            <h4>2. Return Positioning</h4>
+            <p style="font-size:0.9rem;">${returnMap[weapon]}</p>
+          </div>
+          <div class="tactic-box">
+            <h4>3. 0–4 Shot Rally Pattern</h4>
+            <p style="font-size:0.9rem;">${patternMap[style]}</p>
+          </div>
+          <div class="tactic-box danger">
+            <h4>4. Danger Zone (Avoid)</h4>
+            <p style="font-size:0.9rem;">${dangerMap[weapon]}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Warmup Timer
+    let timerSec = 300;
+    let timerInt = null;
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+        btn.textContent = 'RESUME';
+      } else {
+        btn.textContent = 'PAUSE';
+        timerInt = setInterval(() => {
+          if (timerSec > 0) {
+            timerSec--;
+            const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+            const s = String(timerSec % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+          } else {
+            clearInterval(timerInt);
+            timerInt = null;
+            btn.textContent = 'TIME!';
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInt);
+      timerInt = null;
+      timerSec = 300;
+      document.getElementById('timer-display').textContent = '05:00';
+      document.getElementById('timer-btn').textContent = 'START';
+    }
+
+    // Fuel Calculator
+    function calculateFuel() {
+      const w = parseFloat(document.getElementById('calc-weight').value) || 72;
+      const mult = parseFloat(document.getElementById('calc-temp').value);
+      const matches = parseInt(document.getElementById('calc-matches').value);
+
+      const preFluid = Math.round(w * 6);
+      const hourlyFluid = Math.round(w * 11 * mult);
+      const carbs = matches === 2 ? '55–65g carbs/hr + rapid glycogen reload between matches' : '40–50g carbs/hr during play';
+
+      document.getElementById('fuel-output').innerHTML = `
+        <h4>Your Matchday Targets</h4>
+        <div class="protocol-step"><strong>Pre-Match (2 hrs out):</strong> ${preFluid} ml water + sodium electrolytes</div>
+        <div class="protocol-step"><strong>On-Court Fluid Rate:</strong> ${hourlyFluid} ml per hour (${Math.round(hourlyFluid / 4)} ml every 2 changeovers)</div>
+        <div class="protocol-step"><strong>Energy & Carbs:</strong> ${carbs}</div>
+      `;
+    }
+
+    // Pro Quick Checklist
+    const proGear = [
+      'Match racket strung at target tension for today\'s temperature',
+      'Backup racket with fresh overgrip & dampener',
+      'Electrolyte mix + fast changeover carbs (gels / dates / banana)',
+      'Tournament ID, stringer contact & court schedule verified',
+      'Blister tape, spare socks & dry changeover shirt'
+    ];
+    function renderProChecklist() {
+      document.getElementById('pro-checklist').innerHTML = proGear.map(g => `
+        <label class="check-item" onclick="this.classList.toggle('done')">
+          <input type="checkbox" />
+          <span>${g}</span>
+        </label>
+      `).join('');
+    }
+
+    // Post-Match Recovery Checklist
+    const recoveryItems = [
+      '5-minute light cool-down walk + static hip & shoulder stretches',
+      'Drink 1.5x fluid lost during match with electrolytes',
+      'Consume 25–30g protein + complex carbs within 30 minutes',
+      'Ice/cold shower for lower-body inflammation if playing tomorrow'
+    ];
+    function renderRecovery() {
+      document.getElementById('recovery-checklist').innerHTML = recoveryItems.map(r => `
+        <label class="check-item" onclick="this.classList.toggle('done')">
+          <input type="checkbox" />
+          <span>${r}</span>
+        </label>
+      `).join('');
+    }
+
+    // Match Log
+    let matchLogs = JSON.parse(localStorage.getItem('mp2_logs')) || [
+      { opp: 'vs. Tarek M. (6-4, 6-3)', win: 'Heavy crosscourt forehand + body serve on break points', fix: 'Stay lower on backhand slice returns' }
+    ];
+    function renderLogs() {
+      document.getElementById('match-logs-list').innerHTML = matchLogs.map(l => `
+        <div class="protocol-box" style="margin-top:0.75rem;">
+          <h4>${l.opp}</h4>
+          <div style="font-size:0.88rem;"><strong>Winning Pattern:</strong> ${l.win}</div>
+          <div style="font-size:0.88rem;"><strong>Next Adjustment:</strong> ${l.fix}</div>
+        </div>
+      `).join('');
+    }
+    function saveMatchLog(e) {
+      e.preventDefault();
+      matchLogs.unshift({
+        opp: document.getElementById('log-opp').value.trim(),
+        win: document.getElementById('log-win').value.trim(),
+        fix: document.getElementById('log-fix').value.trim()
+      });
+      localStorage.setItem('mp2_logs', JSON.stringify(matchLogs));
+      e.target.reset();
+      renderLogs();
+    }
+
+    // Reviews & Upgraded Survey
+    let stars = 5;
+    let reviews = JSON.parse(localStorage.getItem('mp2_reviews')) || [
+      { name: 'Youssef H.', stars: 5, comment: 'The Mindset Coach and Tactics Blueprint are next level. Used the counter-puncher game plan today and won in straight sets.' },
+      { name: 'Maya R.', stars: 5, comment: 'Love the Djokovic spotlight and the fuel calculator for two-match tournament days.' }
+    ];
+    function setRating(n) {
+      stars = n;
+      document.querySelectorAll('#star-picker .star-btn').forEach((b, i) => b.classList.toggle('lit', i < n));
+    }
+    function renderReviews() {
+      document.getElementById('reviews-list').innerHTML = reviews.map(r => `
+        <div class="review-card">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>${r.name}</span>
+            <span style="color:#EAB308;">${'★'.repeat(r.stars)}</span>
+          </div>
+          <p style="font-size:0.9rem; margin-top:0.25rem;">${r.comment}</p>
+        </div>
+      `).join('');
+    }
+    function submitReview(e) {
+      e.preventDefault();
+      reviews.unshift({
+        name: document.getElementById('rev-name').value.trim(),
+        stars,
+        comment: document.getElementById('rev-comment').value.trim()
+      });
+      localStorage.setItem('mp2_reviews', JSON.stringify(reviews));
+      e.target.reset();
+      setRating(5);
+      renderReviews();
+    }
+
+    const upgradedQuestions = [
+      '1. Did the Mindset & Pressure Lab help calm or focus your pre-match thoughts?',
+      '2. How practical were the unexpected on-court crisis plays?',
+      '3. Did the Tactics & Scouting generator match your opponent\'s real game style?',
+      '4. How useful was the 0–4 shot rally pattern breakdown?',
+      '5. Did the Fuel & Hydration calculator fit your weight and tournament load?',
+      '6. Was the 5-minute on-court warm-up timer easy to use courtside?',
+      '7. How helpful is the new Post-Match Recovery & Debrief section?',
+      '8. How does the MATCHPOINT 2.0 layout compare to a pro sports platform?',
+      '9. Will you use MATCHPOINT 2.0 before your next competitive match?',
+      '10. Which tool was your #1 favorite (Mindset, Tactics, Fuel, or Post-Match)?'
+    ];
+    function renderSurvey() {
+      document.getElementById('survey-questions').innerHTML = upgradedQuestions.map((q, i) => `
+        <div class="survey-q">
+          <div style="font-weight:700; font-size:0.9rem; color:var(--forest);">${q}</div>
+          <div class="radio-row">
+            <label class="radio-chip"><input type="radio" name="sq${i}" value="Excellent" required /> Excellent</label>
+            <label class="radio-chip"><input type="radio" name="sq${i}" value="Good" /> Good</label>
+            <label class="radio-chip"><input type="radio" name="sq${i}" value="Needs Work" /> Needs Work</label>
+          </div>
+        </div>
+      `).join('');
+    }
+    function submitSurvey(e) {
+      e.preventDefault();
+      alert('Thank you! Your MATCHPOINT 2.0 athlete survey has been recorded.');
+      e.target.reset();
+    }
+
+    // Initialize All Modules
+    analyzeMindset();
+    renderCrisisPlay();
+    buildGamePlan();
+    calculateFuel();
+    renderProChecklist();
+    renderRecovery();
+    renderLogs();
+    renderReviews();
+    renderSurvey();
+  </script>
+</body>
+</html>
